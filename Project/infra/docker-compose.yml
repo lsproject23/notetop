@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: notetop
+      POSTGRES_PASSWORD: notetop
+      POSTGRES_DB: notetop_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+  api:
+    build: ./app/api
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgres://notetop:notetop@db:5432/notetop_dev
+    ports:
+      - "3000:3000"
+volumes:
+  db_data:

@@ -1,0 +1,30 @@
+name: API CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: notetop
+          POSTGRES_PASSWORD: notetop
+          POSTGRES_DB: notetop_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U notetop" --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install
+        run: cd app/api && npm ci
+      - name: Run migrations
+        env:
+          DATABASE_URL: postgres://notetop:notetop@localhost:5432/notetop_test
+        run: cd app/api && npm run migrate
+      - name: Run tests
+        run: cd app/api && npm test

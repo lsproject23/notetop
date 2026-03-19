@@ -1,0 +1,29 @@
+{
+  "name": "notetop-api",
+  "version": "0.1.0",
+  "main": "src/index.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "NODE_ENV=development node src/index.js",
+    "start": "NODE_ENV=production node src/index.js",
+    "migrate": "knex migrate:latest --knexfile knexfile.js",
+    "migrate:rollback": "knex migrate:rollback --knexfile knexfile.js",
+    "lint": "eslint src --ext .js",
+    "test": "cross-env NODE_ENV=test jest --coverage",
+    "test:watch": "cross-env NODE_ENV=test jest --watchAll"
+  },
+  "dependencies": {
+    "fastify": "^4.0.0",
+    "fastify-jwt": "^5.0.0",
+    "knex": "^2.0.0",
+    "pg": "^8.0.0",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0",
+    "supertest": "^6.0.0",
+    "sqlite3": "^5.0.0",
+    "cross-env": "^7.0.0",
+    "eslint": "^8.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+name: PR CI
+on: [pull_request]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install
+        run: cd app/api && npm ci
+      - name: Lint
+        run: cd app/api && npm run lint
+      - name: Test
+        run: cd app/api && npm run test -- --coverage --coverageThreshold='{"global": {"branches":75,"functions":75,"lines":75,"statements":75}}'

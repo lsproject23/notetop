@@ -1,0 +1,32 @@
+openapi: 3.0.1
+info:
+  title: notetop API
+  version: "1.0.0"
+paths:
+  /v1/notes:
+    get:
+      summary: Lista notas
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Cria nota
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NoteInput'
+      responses:
+        '201':
+          description: Criado
+components:
+  schemas:
+    NoteInput:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+      required: [title]
